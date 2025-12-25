@@ -1,0 +1,71 @@
+/* كود إطار التلفزيون المصري القديم */
+
+.landmark-image {
+    position: relative;
+    background: #332b21; /* لون خشبي داكن خلف الصورة */
+    border: 12px solid #4a3c2c; /* الإطار الخشبي السميك */
+    border-radius: 25px; /* حواف دائرية تشبه التلفزيونات الكلاسيكية */
+    padding: 8px;
+    box-shadow: 
+        inset 0 0 30px rgba(0,0,0,0.7), /* ظل داخلي للشاشة */
+        0 10px 20px rgba(0,0,0,0.4); /* ظل خارجي للبطاقة */
+    overflow: hidden;
+    height: 250px; /* توحيد الارتفاع */
+}
+
+/* طبقة الزجاج والتشويش فوق الصورة */
+.landmark-image::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* خطوط المسح الضوئي للشاشات القديمة */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none; /* لكي لا يمنع الضغط على الصورة */
+    z-index: 2;
+    opacity: 0.6;
+}
+
+/* أزرار التحكم الجانبية (البكرات القديمة) */
+.landmark-image::before {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    background: #c19a53; /* لون ذهبي من ألوان موقعك الأساسية */
+    border-radius: 50%;
+    box-shadow: 0 15px 0 #c19a53; /* الزر الثاني */
+    z-index: 3;
+}
+
+/* ضبط الصورة داخل التلفزيون */
+.landmark-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) contrast(1.1); /* لمسة لون قديمة بسيطة */
+    transition: var(--transition); /* استخدام المتغير الموجود في ملفك */
+}
+
+/* تأثير عند تمرير الماوس - التلفزيون "ينطق" بالحياة */
+.landmark-card:hover .landmark-image img {
+    transform: scale(1.08);
+    filter: sepia(0%) contrast(1.2) brightness(1.1); /* تعود الألوان طبيعية ومشرقة */
+}
+
+/* إضافة "أنتنة" (Antenna) فوق التلفزيون */
+.landmark-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 40px;
+    width: 2px;
+    height: 30px;
+    background: #4a3c2c;
+    transform: rotate(20deg);
+    z-index: -1;
+    box-shadow: -15px -5px 0 #4a3c2c; /* سلك الأنتنة الثاني */
+}
